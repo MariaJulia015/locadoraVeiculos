@@ -44,6 +44,7 @@ h1.h3 {
 }
 
 .navbar-riguilida .nav-link {
+  white-space: nowrap;
   color: rgba(255, 255, 255, 0.8);
   font-size: 0.88rem;
   font-weight: 500;
@@ -59,40 +60,6 @@ h1.h3 {
 .navbar-riguilida .nav-link.active {
   color: #ffffff;
   background-color: var(--rg-rosa);
-}
-
-.usuario-riguilida {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: #ffffff;
-  border: 1px solid rgba(232, 0, 82, 0.6);
-  border-radius: 2rem;
-  padding: 0.3rem 0.9rem 0.3rem 0.4rem;
-}
-
-.usuario-riguilida .bi {
-  font-size: 1.7rem;
-  color: var(--rg-rosa);
-  line-height: 1;
-}
-
-.usuario-riguilida strong {
-  display: block;
-  font-size: 0.82rem;
-}
-
-.usuario-riguilida small {
-  display: block;
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-@media (max-width: 1199px) {
-  .usuario-riguilida {
-    margin: 0.5rem 0;
-    align-self: flex-start;
-  }
 }
 
 /* Rodapé */
@@ -404,9 +371,11 @@ h1.h3 {
 }
 
 .banner-slogan {
-  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.25rem, 2.3vw, 1.9rem);
   font-weight: 500;
   line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 /* "na estrada." em letra de pincel, como na arte da Riguilida */
@@ -414,12 +383,15 @@ h1.h3 {
   display: inline-block;
   color: var(--rg-rosa);
   font-family: "Kaushan Script", cursive;
-  font-size: 1.75em;
-  line-height: 0.8;
-  transform: rotate(-4deg) translateY(0.12em);
-  margin-left: 0.1em;
-  /* traço um pouco mais grosso, como pincel */
-  -webkit-text-stroke: 0.04em currentColor;
+  font-size: 1.5em;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  transform: rotate(-3deg);
+  transform-origin: left bottom;
+  margin-left: 0.15em;
+  vertical-align: -0.08em;
+  text-shadow: 0 2px 10px rgba(232, 0, 82, 0.35);
+  -webkit-text-stroke: 0.02em currentColor;
 }
 
 /* Indicadores (cards de cima) */

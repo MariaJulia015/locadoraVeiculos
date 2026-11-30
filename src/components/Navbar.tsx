@@ -30,7 +30,7 @@ export const Navbar = () => {
           <span className="navbar-toggler-icon" />
         </button>
         <div className="collapse navbar-collapse" id="menuPrincipal">
-          <ul className="navbar-nav mx-auto gap-xl-1">
+          <ul className="navbar-nav ms-auto gap-xl-1">
             {links.map((link) => (
               <li className="nav-item" key={link.to}>
                 <NavLink className="nav-link" to={link.to} end={link.to === "/"}>
@@ -40,13 +40,6 @@ export const Navbar = () => {
               </li>
             ))}
           </ul>
-          <div className="usuario-riguilida">
-            <i className="bi bi-person-circle" />
-            <div>
-              <strong>Olá, Maria Júlia</strong>
-              <small>Bem-vinda ao painel da Riguilida</small>
-            </div>
-          </div>
         </div>
       </div>
     </nav>
