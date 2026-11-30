@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
+import { Rodape } from "./components/Rodape";
 import { Home } from "./pages/Home";
 import { ClienteForm } from "./pages/clientes/ClienteForm";
 import { ClienteList } from "./pages/clientes/ClienteList";
@@ -22,7 +23,7 @@ function App() {
   return (
     <>
       <Navbar />
-      <main className="pb-5">
+      <main className="conteudo-riguilida pt-4 pb-5">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/locacoes" element={<LocacaoList />} />
@@ -49,6 +50,7 @@ function App() {
           <Route path="/clientes/:id" element={<ClienteForm />} />
         </Routes>
       </main>
+      <Rodape />
     </>
   );
 }

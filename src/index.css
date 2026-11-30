@@ -32,29 +32,90 @@ h1.h3 {
 
 /* Barra superior */
 .navbar-riguilida {
-  background-color: var(--rg-preto);
-  padding-top: 0.35rem;
-  padding-bottom: 0.35rem;
+  /* mesmo preto do fundo da logo, para ela não parecer um quadrado */
+  background-color: #080808;
+  border-bottom: 1px solid #1f1f22;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
 }
 
 .navbar-riguilida .navbar-brand img {
-  height: 38px;
+  height: 46px;
 }
 
 .navbar-riguilida .nav-link {
-  color: rgba(255, 255, 255, 0.65);
-  text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.88rem;
+  font-weight: 500;
+  border-radius: 2rem;
+  padding: 0.4rem 0.85rem !important;
 }
 
 .navbar-riguilida .nav-link:hover {
   color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .navbar-riguilida .nav-link.active {
+  color: #ffffff;
+  background-color: var(--rg-rosa);
+}
+
+.usuario-riguilida {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #ffffff;
+  border: 1px solid rgba(232, 0, 82, 0.6);
+  border-radius: 2rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.4rem;
+}
+
+.usuario-riguilida .bi {
+  font-size: 1.7rem;
   color: var(--rg-rosa);
+  line-height: 1;
+}
+
+.usuario-riguilida strong {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.usuario-riguilida small {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 1199px) {
+  .usuario-riguilida {
+    margin: 0.5rem 0;
+    align-self: flex-start;
+  }
+}
+
+/* Rodapé */
+.rodape-riguilida {
+  background-color: #080808;
+  border-top: 1px solid #1f1f22;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  padding: 0.9rem 0;
+}
+
+.rodape-riguilida .bi-shield-check {
+  color: var(--rg-rosa);
+  font-size: 1.1rem;
+}
+
+.rodape-riguilida .separador {
+  margin: 0 0.8rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.rodape-riguilida .btn-outline-primary {
+  color: #ffffff;
 }
 
 /* Botões */
@@ -217,30 +278,6 @@ h1.h3 {
   border-bottom: 2px solid var(--rg-preto);
 }
 
-/* Painel da página inicial */
-.painel-numeros {
-  border: 1px solid var(--rg-linha);
-  background-color: #ffffff;
-}
-
-.painel-numeros > div + div {
-  border-left: 1px solid var(--rg-linha);
-}
-
-.painel-numero {
-  font-size: 2.2rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.painel-rotulo {
-  color: var(--rg-cinza);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-}
-
 /* Cards de veículos e modelos */
 .carro-riguilida {
   border: 1px solid var(--rg-linha);
@@ -301,4 +338,239 @@ h1.h3 {
   --bs-alert-color: var(--rg-preto);
   --bs-alert-border-color: var(--rg-linha);
   border-left: 4px solid var(--rg-rosa);
+}
+
+
+/* ===== Página inicial no tema escuro ===== */
+.painel-escuro {
+  background-color: #0b0b0d;
+  color: #ffffff;
+  margin-top: -1.5rem;
+  margin-bottom: -3rem;
+  padding-bottom: 2rem;
+}
+
+.banner-riguilida {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #1f1f22;
+}
+
+.banner-riguilida > .container-fluid {
+  z-index: 1;
+}
+
+.banner-riguilida {
+  background:
+    radial-gradient(ellipse at 70% 60%, rgba(232, 0, 82, 0.35), transparent 60%),
+    linear-gradient(180deg, #08080a 0%, #1a0710 70%, #08080a 100%);
+}
+
+/* foto do carro ocupando a metade direita, sumindo suavemente para a esquerda */
+.banner-foto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 62%;
+  object-fit: cover;
+  object-position: center;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+}
+
+@media (max-width: 991px) {
+  .banner-foto {
+    width: 100%;
+    opacity: 0.45;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.banner-texto {
+  padding: 2rem 0 2rem 1rem;
+}
+
+/* versão da logo sem o fundo preto, para ficar solta sobre o banner */
+.banner-logo {
+  width: min(100%, 460px);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.banner-slogan {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.na-estrada {
+  color: var(--rg-rosa);
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.35em;
+}
+
+/* Indicadores (cards de cima) */
+.indicador-riguilida {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  background-color: #141417;
+  border: 1px solid #26262b;
+  border-radius: 0.6rem;
+  color: #ffffff;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.indicador-riguilida:hover {
+  border-color: var(--rg-rosa);
+  color: #ffffff;
+}
+
+.indicador-riguilida > .bi {
+  font-size: 2.2rem;
+  color: var(--rg-rosa);
+}
+
+.indicador-valor {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.indicador-rotulo {
+  display: block;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.indicador-onda {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 45%;
+  height: 55%;
+}
+
+/* Quadros de locações e manutenções */
+.quadro-riguilida {
+  background-color: #141417;
+  border: 1px solid #26262b;
+  border-radius: 0.6rem;
+  padding: 1rem 1.1rem;
+  height: 100%;
+}
+
+.quadro-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.quadro-cabecalho h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.quadro-cabecalho h2 .bi {
+  color: var(--rg-rosa);
+  margin-right: 0.5rem;
+}
+
+.quadro-cabecalho a {
+  color: var(--rg-rosa);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.tabela-escura {
+  width: 100%;
+  font-size: 0.88rem;
+}
+
+.tabela-escura th {
+  background-color: #1d1d21;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 600;
+  padding: 0.5rem 0.6rem;
+}
+
+.tabela-escura td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid #222226;
+}
+
+.tabela-escura td a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.tabela-escura .vazio {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 1.2rem;
+}
+
+.status-pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 2rem;
+}
+
+.status-pilula::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-ativa {
+  color: #3ddc84;
+  background-color: rgba(61, 220, 132, 0.12);
+}
+
+.status-finalizada {
+  color: #c9c9cf;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.status-cancelada {
+  color: #ff6b6b;
+  background-color: rgba(255, 107, 107, 0.12);
+}
+
+/* Rodapé sempre no fim da tela, mesmo em páginas curtas */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo-riguilida {
+  flex: 1;
+}
+
+/* Na página inicial o fundo escuro vai até o rodapé */
+.conteudo-riguilida:has(.painel-escuro) {
+  background-color: #0b0b0d;
 }
