@@ -2,36 +2,66 @@
 :root {
   --rg-rosa: #e80052;
   --rg-rosa-escuro: #c20045;
-  --rg-preto: #080808;
+  --rg-preto: #111111;
+  --rg-cinza: #6b6b70;
+  --rg-linha: #e2e2e5;
+  --rg-fundo: #fafafa;
+
+  /* Cantos mais retos em todo o Bootstrap */
+  --bs-border-radius: 0.25rem;
+  --bs-border-radius-sm: 0.2rem;
+  --bs-border-radius-lg: 0.3rem;
+  --bs-body-color: #1d1d1f;
+  --bs-border-color: var(--rg-linha);
 }
 
 body {
-  background-color: #f4f4f6;
+  background-color: var(--rg-fundo);
+}
+
+/* Títulos das páginas */
+h1.h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitulo-pagina {
+  color: var(--rg-cinza);
+  font-size: 0.9rem;
 }
 
 /* Barra superior */
 .navbar-riguilida {
   background-color: var(--rg-preto);
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
 }
 
 .navbar-riguilida .navbar-brand img {
-  height: 44px;
+  height: 38px;
 }
 
 .navbar-riguilida .nav-link {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
-.navbar-riguilida .nav-link:hover,
-.navbar-riguilida .nav-link.active {
+.navbar-riguilida .nav-link:hover {
   color: #ffffff;
 }
 
 .navbar-riguilida .nav-link.active {
-  box-shadow: inset 0 -2px 0 var(--rg-rosa);
+  color: var(--rg-rosa);
 }
 
-/* Botões principais em rosa */
+/* Botões */
+.btn {
+  font-weight: 500;
+}
+
 .btn-primary {
   --bs-btn-bg: var(--rg-rosa);
   --bs-btn-border-color: var(--rg-rosa);
@@ -39,8 +69,9 @@ body {
   --bs-btn-hover-border-color: var(--rg-rosa-escuro);
   --bs-btn-active-bg: var(--rg-rosa-escuro);
   --bs-btn-active-border-color: var(--rg-rosa-escuro);
-  --bs-btn-disabled-bg: var(--rg-rosa);
-  --bs-btn-disabled-border-color: var(--rg-rosa);
+  --bs-btn-disabled-bg: #d4d4d8;
+  --bs-btn-disabled-border-color: #d4d4d8;
+  --bs-btn-disabled-color: #55555a;
 }
 
 .btn-outline-primary {
@@ -52,66 +83,222 @@ body {
   --bs-btn-active-border-color: var(--rg-rosa-escuro);
 }
 
-.badge.bg-primary {
-  background-color: var(--rg-rosa) !important;
+/* Salvar / Registrar: preto */
+.btn-success {
+  --bs-btn-bg: var(--rg-preto);
+  --bs-btn-border-color: var(--rg-preto);
+  --bs-btn-hover-bg: #000000;
+  --bs-btn-hover-border-color: #000000;
+  --bs-btn-active-bg: #000000;
+  --bs-btn-active-border-color: #000000;
 }
 
-/* Campos com foco em rosa */
+/* Cancelar: neutro */
+.btn-secondary {
+  --bs-btn-color: var(--rg-preto);
+  --bs-btn-bg: #ffffff;
+  --bs-btn-border-color: #c9c9ce;
+  --bs-btn-hover-color: var(--rg-preto);
+  --bs-btn-hover-bg: #f0f0f2;
+  --bs-btn-hover-border-color: #b5b5bb;
+  --bs-btn-active-color: var(--rg-preto);
+  --bs-btn-active-bg: #e8e8eb;
+}
+
+/* Editar: discreto, sem amarelo */
+.btn-warning {
+  --bs-btn-color: var(--rg-preto);
+  --bs-btn-bg: #ffffff;
+  --bs-btn-border-color: #c9c9ce;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--rg-preto);
+  --bs-btn-hover-border-color: var(--rg-preto);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--rg-preto);
+}
+
+/* Excluir: só o texto em vermelho */
+.btn-danger {
+  --bs-btn-color: #c62828;
+  --bs-btn-bg: #ffffff;
+  --bs-btn-border-color: #ecc4c4;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #c62828;
+  --bs-btn-hover-border-color: #c62828;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #a91f1f;
+}
+
+/* Situações: texto com bolinha colorida no lugar das "pílulas" */
+.badge {
+  background-color: transparent !important;
+  color: var(--rg-preto) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badge::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--rg-cinza);
+}
+
+.badge.bg-success::before {
+  background-color: #1f9d55;
+}
+
+.badge.bg-primary::before {
+  background-color: var(--rg-rosa);
+}
+
+.badge.bg-warning::before {
+  background-color: #e0a100;
+}
+
+.badge.bg-danger::before {
+  background-color: #c62828;
+}
+
+/* Campos */
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--rg-rosa);
-  box-shadow: 0 0 0 0.2rem rgba(232, 0, 82, 0.15);
+  border-color: var(--rg-preto);
+  box-shadow: 0 0 0 0.15rem rgba(232, 0, 82, 0.18);
 }
 
-/* Cabeçalho das tabelas em preto */
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Cards: sem sombra, borda fina */
+.card {
+  border-color: var(--rg-linha);
+}
+
+.card.shadow-sm {
+  box-shadow: none !important;
+}
+
+.card-header {
+  border-bottom-color: var(--rg-linha);
+}
+
+.card-header h2 {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+/* Tabelas: cabeçalho claro e linha preta embaixo */
+.table {
+  --bs-table-striped-bg: transparent;
+  border: 1px solid var(--rg-linha);
+}
+
 .table-dark {
-  --bs-table-bg: var(--rg-preto);
+  --bs-table-bg: #ffffff;
+  --bs-table-color: var(--rg-cinza);
+  --bs-table-border-color: var(--rg-linha);
 }
 
-/* Faixa da página inicial */
-.banner-riguilida {
-  background-color: var(--rg-preto);
-  border-radius: 0.75rem;
+.table thead th {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  border-bottom: 2px solid var(--rg-preto);
 }
 
-.banner-riguilida img {
-  max-width: 100%;
-  height: auto;
+/* Painel da página inicial */
+.painel-numeros {
+  border: 1px solid var(--rg-linha);
+  background-color: #ffffff;
 }
 
-.atalho-riguilida:hover {
-  border-color: var(--rg-rosa);
+.painel-numeros > div + div {
+  border-left: 1px solid var(--rg-linha);
+}
+
+.painel-numero {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.painel-rotulo {
+  color: var(--rg-cinza);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
 }
 
 /* Cards de veículos e modelos */
 .carro-riguilida {
-  border: 1px solid #e3e3e6;
-  border-top: 4px solid var(--rg-preto);
+  border: 1px solid var(--rg-linha);
+  transition: border-color 0.15s;
+}
+
+.carro-riguilida:hover {
+  border-color: var(--rg-preto);
 }
 
 .carro-riguilida .nome-carro {
-  font-weight: 700;
+  font-weight: 800;
   color: var(--rg-preto);
+  letter-spacing: -0.01em;
 }
 
 .etiqueta-categoria {
-  border: 1px solid var(--rg-rosa);
-  color: var(--rg-rosa-escuro);
-  border-radius: 2rem;
-  padding: 0.15rem 0.7rem;
-  font-size: 0.8rem;
+  color: var(--rg-cinza);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
+/* Placa no padrão Mercosul */
 .placa-riguilida {
   display: inline-block;
+  min-width: 6.2rem;
   border: 2px solid var(--rg-preto);
   border-radius: 0.3rem;
-  padding: 0 0.4rem;
+  background-color: #ffffff;
+  text-align: center;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.placa-riguilida::before {
+  content: "BRASIL";
+  display: block;
+  background-color: #1f3c88;
+  color: #ffffff;
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
 }
 
 .diaria-riguilida {
   font-size: 1.25rem;
+  font-weight: 800;
   color: var(--rg-preto);
+}
+
+/* Avisos: fundo branco com faixa lateral, sem cores chapadas */
+.alert-info {
+  --bs-alert-bg: #ffffff;
+  --bs-alert-color: var(--rg-preto);
+  --bs-alert-border-color: var(--rg-linha);
+  border-left: 4px solid var(--rg-rosa);
 }
