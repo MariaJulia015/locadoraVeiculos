@@ -83,8 +83,9 @@ locadora-veiculos/
     ├── components/   # componentes reutilizáveis (Button, Input, Select, TextArea, Table, Modal, Alert, Navbar, Card)
     ├── models/       # interfaces e tipos das entidades do MER
     ├── pages/        # telas, uma pasta por funcionalidade
+    ├── routes/       # AppRoutes.tsx: todas as rotas (páginas) do sistema
     ├── service/      # comunicação com a API (JSON Server)
-    ├── App.tsx
+    ├── App.tsx       # estrutura da página: menu, rotas e rodapé
     └── main.tsx
 ```
 
