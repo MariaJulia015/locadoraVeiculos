@@ -405,16 +405,21 @@ h1.h3 {
 
 .banner-slogan {
   font-size: clamp(1.3rem, 2.4vw, 2rem);
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
+/* "na estrada." em letra de pincel, como na arte da Riguilida */
 .na-estrada {
+  display: inline-block;
   color: var(--rg-rosa);
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.35em;
+  font-family: "Kaushan Script", cursive;
+  font-size: 1.75em;
+  line-height: 0.8;
+  transform: rotate(-4deg) translateY(0.12em);
+  margin-left: 0.1em;
+  /* traço um pouco mais grosso, como pincel */
+  -webkit-text-stroke: 0.04em currentColor;
 }
 
 /* Indicadores (cards de cima) */
