@@ -36,6 +36,10 @@ O arquivo `db.json` já vem com dados de exemplo (marcas, categorias, modelos, v
 
 ## Funcionalidades
 
+**Página inicial**
+- Banner da Riguilida e o resumo da empresa: veículos disponíveis, locações ativas, carros em manutenção e clientes cadastrados.
+- Quadros com as locações mais recentes (com o status de cada uma) e as próximas manutenções.
+
 **Cadastros básicos**
 - Marcas, categorias (com valor da diária), modelos (com seleção de marca e categoria), veículos (com seleção de modelo), manutenções e clientes: cadastrar, listar, editar e excluir.
 - Placa e chassi do veículo não podem se repetir; CPF e CNH do cliente também não.
